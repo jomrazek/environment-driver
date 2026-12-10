@@ -99,6 +99,7 @@ environment-driver:
   http-client:
     connect-timeout: 5
     request-timeout: 15
+  github-app-authentication-enabled: false
   builder-pod-memory: 4
   firewall-allowed-destinations: 127.0.0.1
   allowed-http-outgoing-destinations:
@@ -263,6 +264,11 @@ environment-driver:
       console:
         json:
           enabled: false
+    github-app:
+      app-id: 1
+      installation-id: 1
+      private-key: "-----BEGIN RSA PRIVATE KEY-----"
+      instance-endpoint: https://github.com/api/v3
   environment-driver:
     http-client:
       connect-timeout: 1
@@ -327,6 +333,8 @@ environment-driver:
                   value: "-b 0.0.0.0 -p %{containerPort} -pl FILE -l /tmp -c %{buildAgentContextPath}"
                 - name: buildAgentJvmProperties
                   value: "-DlogMDC=processContext:%{processContext};tmp:%{tmp};exp:%{exp};traceId:%{traceId};spanId:%{spanId}"
+                - name: githubToken
+                  value: "%{githubToken}"
               resources:
               terminationMessagePath: "/dev/termination-log"
               imagePullPolicy: Always
@@ -361,3 +369,8 @@ environment-driver:
       console:
         json:
           enabled: false
+    github-app:
+      app-id: 1
+      installation-id: 1
+      private-key: "-----BEGIN RSA PRIVATE KEY-----"
+      instance-endpoint: https://github.com/api/v3
